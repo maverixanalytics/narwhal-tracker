@@ -446,7 +446,7 @@ img, svg{max-width:100%}
     <div class="mvx-topbar"><p class="mvx-eyebrow">Maverix Medical &middot; Sales Operations</p><a href="#" id="signout" class="mvx-signout">Sign out</a></div>
     <div class="mvx-masthead-copy">
       <h1>Narwhal/<wbr>Narwhal Pro Launch Tracker</h1>
-      <p class="mvx-tagline">Quote pipeline, target-account coverage, and case inventory for the Narwhal cryobiopsy launch.</p>
+      <p class="mvx-tagline">Quote pipeline, target-account coverage, and box inventory for the Narwhal cryobiopsy launch.</p>
       <div class="mvx-mastmeta">
         <span>Launch window <strong>Aug&nbsp;18&ndash;<span id="launch-end"></span></strong></span>
         <span>Data as of <strong id="asof"></strong></span>
@@ -501,7 +501,7 @@ img, svg{max-width:100%}
             <div class="mvx-po-tiers" id="po-tiers" title="Target accounts that have submitted a PO, by priority tier"><span><b id="po-tier-top32"></b> <span class="zn">Zone 1</span><span class="zr">/<wbr>Top 32</span></span><span><b id="po-tier-next21"></b> <span class="zn">Zone 2</span><span class="zr">/<wbr>Next 21</span></span><span><b id="po-tier-remaining26"></b> <span class="zn">Zone 3</span><span class="zr">/<wbr>Remaining 26</span></span><span><b id="po-tier-other"></b> <span class="zn">Zone 4</span><span class="zr">/<wbr>Other</span></span></div>
           </div>
           <div>
-            <div class="mvx-statlabel">Cases Remaining, Oct–Dec</div>
+            <div class="mvx-statlabel">Boxes Remaining, Oct–Dec</div>
             <div class="mvx-statnum" id="kits-rem-num">&mdash;</div>
             <div class="mvx-statsub" id="kits-rem-sub"></div>
           </div>
@@ -555,7 +555,7 @@ img, svg{max-width:100%}
     <div class="mvx-scroll mvx-poscroll" style="max-height: 311px;">
       <table class="mvx-spec mvx-potable">
         <thead>
-          <tr><th>Date</th><th>Account</th><th>Territory</th><th>Tier</th><th class="num" title="POs placed by this account to date">Orders</th><th>Item(s)</th><th>PO&nbsp;#</th><th class="num">Cases</th></tr>
+          <tr><th>Date</th><th>Account</th><th>Territory</th><th>Tier</th><th class="num" title="POs placed by this account to date">Orders</th><th>Item(s)</th><th>PO&nbsp;#</th><th class="num">Boxes</th></tr>
         </thead>
         <tbody id="po-tbody"></tbody>
       </table>
@@ -694,7 +694,7 @@ img, svg{max-width:100%}
       </div>
       <div class="mvx-stat-stack">
         <div class="mvx-statcell">
-          <div class="mvx-statlabel">Cases Remaining, Oct–Dec</div>
+          <div class="mvx-statlabel">Boxes Remaining, Oct–Dec</div>
           <div class="mvx-statnum" id="p-kits-rem-num">&mdash;</div>
           <div class="mvx-statsub" id="p-kits-rem-sub"></div>
         </div>
@@ -1067,9 +1067,9 @@ var TARGETS = [];
     var onPo = byM.map(function (v) { return '<td class="num">' + (v ? cell(v / MAXMONTH * 100, v, "warm") : "0") + "</td>"; }).join("");
     var left = a.map(function (v, i) { var l = v - byM[i]; return '<td class="num">' + cell(Math.max(0, l) / MAXMONTH * 100, l, "") + "</td>"; }).join("");
     $("inv-tbody").innerHTML =
-      '<tr><td class="key">Cases Allocated</td>' + alloc + '<td class="num tot">' + cell(80, ALLOC_TOTAL, "tot") + "</td></tr>" +
-      '<tr><td class="key">Cases on POs Received</td>' + onPo + '<td class="num tot">' + cell(ALLOC_TOTAL ? kits / ALLOC_TOTAL * 80 : 0, kits, "warm") + "</td></tr>" +
-      '<tr><td class="key">Cases Remaining</td>' + left + '<td class="num tot">' + cell(ALLOC_TOTAL ? Math.max(0, remain) / ALLOC_TOTAL * 80 : 0, remain, "tot") + "</td></tr>";
+      '<tr><td class="key">Boxes Allocated</td>' + alloc + '<td class="num tot">' + cell(80, ALLOC_TOTAL, "tot") + "</td></tr>" +
+      '<tr><td class="key">Boxes on POs Received</td>' + onPo + '<td class="num tot">' + cell(ALLOC_TOTAL ? kits / ALLOC_TOTAL * 80 : 0, kits, "warm") + "</td></tr>" +
+      '<tr><td class="key">Boxes Remaining</td>' + left + '<td class="num tot">' + cell(ALLOC_TOTAL ? Math.max(0, remain) / ALLOC_TOTAL * 80 : 0, remain, "tot") + "</td></tr>";
   }
 
   function render(rows) {
@@ -1086,15 +1086,15 @@ var TARGETS = [];
     var remain = ALLOC_TOTAL - kits, octRemain = ALLOC_OCT - kits;
 
     $("rev-num").textContent = money(rev);
-    $("rev-sub").innerHTML = kits + " cases &times; " + money(KIT) + (carts ? " + " + carts + " cartridge 4-pack" + (carts === 1 ? "" : "s") + " &times; " + money(CART) : "") + ' <span class="mvx-casenote">Each case = 4 kits/units</span>';
-    $("rev-pct").textContent = pct.toFixed(1) + "% of 2026 case goal";
-    $("rev-goalsub").textContent = Math.max(0, ALLOC_TOTAL - kits) + " cases to go against the " + ALLOC_TOTAL + "-case goal";
+    $("rev-sub").innerHTML = kits + " boxes &times; " + money(KIT) + (carts ? " + " + carts + " cartridge 4-pack" + (carts === 1 ? "" : "s") + " &times; " + money(CART) : "") + ' <span class="mvx-casenote">Each box = 4 kits/units</span>';
+    $("rev-pct").textContent = pct.toFixed(1) + "% of 2026 box goal";
+    $("rev-goalsub").textContent = Math.max(0, ALLOC_TOTAL - kits) + " boxes to go against the " + ALLOC_TOTAL + "-box goal";
     $("rev-fill").style.width = Math.max(0, Math.min(100, pct)) + "%";
-    $("po-num").innerHTML = rows.length + '<small>/ ' + kits + " cases</small>";
-    $("po-sub").textContent = kits + " cases and " + carts + " cartridge 4-packs ordered to date";
+    $("po-num").innerHTML = rows.length + '<small>/ ' + kits + " boxes</small>";
+    $("po-sub").textContent = kits + " boxes and " + carts + " cartridge 4-packs ordered to date";
     $("kits-rem-num").textContent = remain;
-    $("kits-rem-sub").textContent = ALLOC_TOTAL + " cases allocated against " + kits + " cases on POs received";
-    $("po-secnote").innerHTML = rows.length + " POs &middot; " + kits + " cases";
+    $("kits-rem-sub").textContent = ALLOC_TOTAL + " boxes allocated against " + kits + " boxes on POs received";
+    $("po-secnote").innerHTML = rows.length + " POs &middot; " + kits + " boxes";
     $("terr-secnote").textContent = totalQuotes() + " quotes + " + rows.length + " POs";
 
     
@@ -1113,7 +1113,7 @@ var TARGETS = [];
     rows.forEach(function (r) { var k = accountKey(r.customer); orderCount[k] = (orderCount[k] || 0) + 1; });
     $("po-tbody").innerHTML = newestFirst(rows).map(function (r) {
       var tier = poTierOf(r.customer), orders = orderCount[accountKey(r.customer)] || 1;
-      var qty = r.kits + " case" + (r.kits === 1 ? "" : "s") + (r.carts ? " + " + r.carts + " pack" + (r.carts === 1 ? "" : "s") : "");
+      var qty = r.kits + " box" + (r.kits === 1 ? "" : "es") + (r.carts ? " + " + r.carts + " pack" + (r.carts === 1 ? "" : "s") : "");
       return '<tr><td class="meta">' + esc(fmtDate(r.date)) + '</td><td class="key">' + esc(r.customer) +
         "</td><td>" + esc(poTerritory(r) || "Unassigned") + '</td><td class="tier' + (tier === ZONE4_LABEL ? " other" : "") + '">' + zoneHtml(tier) +
         '</td><td class="num">' + orders + '</td><td class="meta">' + esc(r.item) + '</td><td class="meta">' + esc(r.po) +
@@ -1542,7 +1542,7 @@ var TARGETS = [];
   
   function poNarwhal(rows) { return (rows || []).filter(function (r) { return r.kits > 0; }); }
   function poPro(rows) { return (rows || []).filter(isProRow); }
-  function pl(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
+  function pl(n, w) { return n + " " + w + (n === 1 ? "" : /x$/.test(w) ? "es" : "s"); }
   /* Open quotes: a quote counts as converted when the same account placed a PO for that device on or after the
      quote date. Accounts are compared on their distinctive name words (place names and filler ignored). */
   var ACCT_ALIAS = [[/\bbaycare\b/g, "bay care"], [/\bsmh\b/g, "sarasota memorial"], [/\btrivalley\b/g, "tri valley"],
@@ -1597,7 +1597,7 @@ var TARGETS = [];
     var rev = kits * (PRO_KIT_PRICE || 0) + packs * (PRO_PACK_PRICE || 0);
     $("p-rev-num").textContent = priced ? money(rev) : "TBD";
     
-    $("p-rev-sub").innerHTML = pl(kits, "Pro case") + (priced ? "" : " &middot; pricing TBD") + " &middot; cartridge 4-packs counted on the Narwhal tab" + ' <span class="mvx-casenote">Each case = 4 kits/units</span>';
+    $("p-rev-sub").innerHTML = pl(kits, "Pro box") + (priced ? "" : " &middot; pricing TBD") + " &middot; cartridge 4-packs counted on the Narwhal tab" + ' <span class="mvx-casenote">Each box = 4 kits/units</span>';
     var hasGoal = priced && PRO_GOAL !== null;
     var pct = hasGoal ? rev / PRO_GOAL * 100 : 0;
     $("p-rev-pct").textContent = hasGoal ? pct.toFixed(1) + "% of 2026 goal" : "Goal TBD";
@@ -1610,14 +1610,14 @@ var TARGETS = [];
     $("p-quotes-num").innerHTML = q.total + (oq ? "<small>/ " + oq.open + " open</small>" : "");
     $("p-quotes-num").title = oq ? oq.open + " Pro quotes with no Pro PO yet from that account; " + oq.converted + " followed by a Pro PO" : "";
     $("p-quotes-sub").innerHTML = "Across " + active + " active " + (active === 1 ? "territory" : "territories") + (oq ? "&nbsp;· " + oq.converted + " converted to POs" : "");
-    $("p-po-num").innerHTML = rows.length + "<small>/ " + pl(kits, "case") + "</small>";
-    $("p-po-sub").textContent = pl(kits, "Pro case") + " ordered to date · cartridge 4-packs are counted on the Narwhal tab";
-    $("p-po-secnote").innerHTML = pl(rows.length, "PO") + " &middot; " + pl(kits, "case");
+    $("p-po-num").innerHTML = rows.length + "<small>/ " + pl(kits, "box") + "</small>";
+    $("p-po-sub").textContent = pl(kits, "Pro box") + " ordered to date · cartridge 4-packs are counted on the Narwhal tab";
+    $("p-po-secnote").innerHTML = pl(rows.length, "PO") + " &middot; " + pl(kits, "box");
     $("p-terr-secnote").textContent = pl(q.total, "quote") + " + " + pl(rows.length, "PO");
 
     var alloc = PRO_ALLOC ? (PRO_ALLOC.oct || 0) + (PRO_ALLOC.nov || 0) + (PRO_ALLOC.dec || 0) : null;
     $("p-kits-rem-num").innerHTML = alloc === null ? '<span class="mvx-tbd">TBD</span>' : String(alloc - kits);
-    $("p-kits-rem-sub").textContent = alloc === null ? "Pro allocation TBD · " + pl(kits, "case") + " on POs received" : alloc + " cases allocated against " + pl(kits, "case") + " on POs received";
+    $("p-kits-rem-sub").textContent = alloc === null ? "Pro allocation TBD · " + pl(kits, "box") + " on POs received" : alloc + " boxes allocated against " + pl(kits, "box") + " on POs received";
     var realT = QUOTES.filter(function (x) { return x[0] !== "Other"; });
     var nopo = realT.filter(function (x) { return !poByT[x[0]]; }).map(function (x) { return x[0]; });
     $("p-nopo-num").innerHTML = nopo.length + "<small>/ " + realT.length + "</small>";
@@ -1628,7 +1628,7 @@ var TARGETS = [];
     rows.forEach(function (r) { var k = proAccountKey(r.customer); counts[k] = (counts[k] || 0) + 1; });
     $("p-po-tbody").innerHTML = rows.length ? newestFirst(rows).map(function (r) {
       var items = String(r.item || "").split(" + ").filter(function (x) { return PRO_ITEM.test(x); }).join(" + ");
-      var units = pl(r.proKits || 0, "case") + (r.proPacks ? " + " + pl(r.proPacks, "pack") : "");
+      var units = pl(r.proKits || 0, "box") + (r.proPacks ? " + " + pl(r.proPacks, "pack") : "");
       return '<tr><td class="meta">' + esc(fmtDate(r.date)) + '</td><td class="key">' + esc(r.customer) + "</td><td>" +
         esc(poTerritory(r) || "Unassigned") + '</td><td class="tier' + (proTierOf(r.customer) === ZONE4_LABEL ? " other" : "") + '">' + zoneHtml(proTierOf(r.customer)) + '</td><td class="num">' +
         (counts[proAccountKey(r.customer)] || 1) + '</td><td class="meta">' + esc(items) + '</td><td class="meta">' + esc(r.po) +
@@ -1664,9 +1664,9 @@ var TARGETS = [];
     function tbd() { return '<span class="mvx-tbd">TBD</span>'; }
     var A = PRO_ALLOC;
     if ($("p-inv-body")) $("p-inv-body").innerHTML =
-      '<tr><td class="key">Cases Allocated</td>' + cellv(A ? A.oct : tbd()) + cellv(A ? A.nov : tbd()) + cellv(A ? A.dec : tbd()) + '<td class="num tot">' + (A ? alloc : tbd()) + "</td></tr>" +
-      '<tr><td class="key">Cases on POs Received</td>' + cellv(byM[9]) + cellv(byM[10]) + cellv(byM[11]) + '<td class="num tot">' + kits + "</td></tr>" +
-      '<tr><td class="key">Cases Remaining</td>' + cellv(A ? A.oct - byM[9] : tbd()) + cellv(A ? A.nov - byM[10] : tbd()) + cellv(A ? A.dec - byM[11] : tbd()) +
+      '<tr><td class="key">Boxes Allocated</td>' + cellv(A ? A.oct : tbd()) + cellv(A ? A.nov : tbd()) + cellv(A ? A.dec : tbd()) + '<td class="num tot">' + (A ? alloc : tbd()) + "</td></tr>" +
+      '<tr><td class="key">Boxes on POs Received</td>' + cellv(byM[9]) + cellv(byM[10]) + cellv(byM[11]) + '<td class="num tot">' + kits + "</td></tr>" +
+      '<tr><td class="key">Boxes Remaining</td>' + cellv(A ? A.oct - byM[9] : tbd()) + cellv(A ? A.nov - byM[10] : tbd()) + cellv(A ? A.dec - byM[11] : tbd()) +
       '<td class="num tot">' + (A ? alloc - kits : tbd()) + "</td></tr>";
 
     
@@ -1860,7 +1860,7 @@ var TARGETS = [];
     try { q = parseQuotes(toCsv(p.quotes || [])); } catch (e) { q = null; }
     state.quotes = q;
 
-    $("rev-scale").innerHTML = "<span>0 cases</span><span>" + ALLOC_TOTAL + "-case goal</span>";
+    $("rev-scale").innerHTML = "<span>0 boxes</span><span>" + ALLOC_TOTAL + "-box goal</span>";
     if (!state.po) renderInventory(0);
     renderAll();
   }
